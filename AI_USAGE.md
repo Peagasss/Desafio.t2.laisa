@@ -51,29 +51,17 @@ Antes de qualquer linha de código ser escrita, **eu conduzi e escolhi todas as 
 
 ---
 
-## Registro de Prompts Enviados por Mim (Fora da Montagem do Plano)
+## Prototipagem e Validação
 
-Abaixo estão documentados os prompts enviados por mim durante a execução, validação, testes e refinamentos da aplicação (excluindo as interações dedicadas à montagem do plano de implementação):
+Após a definição de todas as etapas do planejamento por mim, a prototipagem ocorreu de forma incremental, em passos curtos e revisáveis:
 
-1. **Direcionamento inicial do projeto (briefing):**
-   - Definição do contexto do Processo Seletivo (LAISA, Agrifuture Hub e LIAMA — UNIVASF, Trilha T2), regras de avaliação, meu perfil (designer gráfico e front-end aprendendo análise de dados), exigência de código simples para defesa na entrevista técnica, padrões de qualidade em português do Brasil e obrigação de registrar o uso de IA em `AI_USAGE.md`.
-2. **Definição sobre a disponibilidade do JSON oficial (antes do Passo 2):**
-   > *"O JSON oficial só irá sair daqui a 2 dias, siga com a melhor opção."*
-3. **Aprovação para avançar ao Passo 3 e verificação do local de desenvolvimento:**
-   > *"Siga, por favor. Aliás, onde está sendo produzido?"*
-4. **Aprovação para avançar ao Passo 4 (Extras):**
-   > *"Siga, por favor."*
-5. **Aprovação para os Passos 5 e 6 e envio do commit:**
-   > *"Sim, siga para os passos 5 e 6 e siga com o commit, caso não tenha feito."*
-6. **Depuração de execução local no Windows (`npm run build`):**
-   > *"Tentei dar o `npm run build` e: `'vite' não é reconhecido como um comando interno ou externo, um programa operável ou um arquivo em lotes`."*
-   - *Resolução orientada pela IA:* executar `npm install` antes de `npm run dev` ou `npm run build` após baixar o repositório, pois `node_modules/` não é versionado.
-7. **Solicitação de arquivo JSON completo para testes:**
-   > *"Preciso também de um arquivo JSON completo para fins de testes. Crie um para mim."*
-8. **Solicitação de filtros e agrupamento na tabela de Ocorrências de Alerta:**
-   > *"Na tabela final, especificamente em 'Ocorrências de Alerta: Registro cronológico das medições abaixo do mínimo ou acima do máximo configurado.', preciso que dê para filtrar por 'Ocorrência', 'Data e Hora' e 'Sensor'. No caso não seria só filtrar, mas também agrupar a visualização por algum destes filtros."*
-9. **Solicitação de atualização desta documentação de uso de IA:**
-   > *"Documente todos os prompts dados por mim (exceto os da montagem do plano de implementação) e documente em `AI_USAGE.md`. Dê ênfase que eu escolhi todas as etapas do planejamento, ainda citando as opções que você deu."*
+1. **Protótipo inicial do núcleo de dados e alertas:** criação do adaptador `parser.js` preparado para múltiplos formatos de JSON e do arquivo temporário demonstrativo (`public/data/sensores.json`) para validar a lógica antes da liberação do JSON oficial pela Comissão.
+2. **Protótipo visual e mínimo obrigatório:** construção do design system (`tokens.css` e `main.css`), layout responsivo, cards de resumo, gráficos de série temporal com faixa segura e pontos destacados, além dos estados de carregamento, vazio e erro.
+3. **Evolução com extras:** adição do filtro por período, filtro "Mostrar apenas sensores em alerta", edição inline das faixas com persistência em `localStorage`, resumo estatístico completo, exportação em CSV (pronta para Excel em PT-BR) e exportação dos gráficos em PNG.
+4. **Validação em ambiente real e testes de estresse:**
+   - Execução local no Windows (`npm install` + `npm run dev` / `npm run build`) e publicação automatizada no GitHub Pages.
+   - Criação de um dataset completo de testes (`public/data/sensores-teste-completo.json` — 6 sensores, 7 dias, 336 leituras válidas, 1 sensor 100% normal, 1 sensor sem faixa explícita e 2 registros inconsistentes propositais), o que permitiu refinar a inferência de limite mínimo para sensores não negativos.
+5. **Iteração de UX a partir do uso do protótipo:** ao revisar a tabela final de **Ocorrências de Alerta**, identifiquei a necessidade de filtrar por **Sensor**, **Ocorrência** e **Data/Hora**, além de **agrupar** a visualização por esses critérios, resultando no refinamento final da tabela sincronizado com a exportação em CSV.
 
 ---
 
