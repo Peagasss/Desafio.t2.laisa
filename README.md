@@ -27,6 +27,8 @@ A ferramenta consome arquivos JSON com medições de sensores, exibe a série te
 ### Extras implementados
 - **Filtro por período:** seleção de data/hora inicial e final com atalhos rápidos (**Tudo**, **Últimas 24h**, **Últimas 12h**), atualizando simultaneamente KPIs, gráficos e tabela de ocorrências.
 - **Exportação em CSV pronta para Excel (PT-BR):** botões dedicados para exportar **leituras filtradas** e **alertas**, usando codificação UTF-8 com BOM (`\uFEFF`), separador `;` e vírgula decimal para abertura imediata no Microsoft Excel sem quebra de acentos ou colunas.
+- **Exportação formatada em Excel (`.xlsx`):** gera uma planilha estilizada com três abas (**Resumo e Gráficos** com tabela consolidada e imagens dos gráficos embutidas, **Leituras** e **Alertas** com filtros automáticos e destaque de cores por status), carregada sob demanda (*lazy import* de `exceljs`).
+- **Relatório visual em PDF:** botão **Relatório (PDF)** com folha de estilo `@media print` dedicada, ocultando controles interativos e formatando KPIs, gráficos e tabela de alertas prontos para salvar como PDF.
 - **Publicação online automatizada:** deploy contínuo no **GitHub Pages** via GitHub Actions (`.github/workflows/deploy.yml`).
 - **Faixas de alerta editáveis por sensor:** permite ajustar os limites mínimo e máximo de cada sensor na própria interface (com salvamento automático no `localStorage` e botão **Restaurar**), atendendo às diferentes exigências de culturas e fases fenológicas.
 - **Resumo estatístico por sensor:** exibe última leitura, mínimo, média, máximo e **percentual de leituras fora da faixa** no período selecionado.
@@ -97,7 +99,8 @@ Desafio.t2.laisa/
 │   ├── logic/
 │   │   ├── alerts.js             # Classificação de desvios e estatísticas por sensor
 │   │   ├── filters.js            # Filtro por período e por status de alerta
-│   │   └── csvExport.js          # Geração e download de CSV compatível com Excel
+│   │   ├── csvExport.js          # Geração e download de CSV compatível com Excel
+│   │   └── excelExport.js        # Geração de Excel (.xlsx) formatado com abas e gráficos
 │   ├── ui/
 │   │   ├── charts.js             # Gráficos Chart.js, anotações de faixa e exportação PNG
 │   │   ├── render.js             # Renderização de banner, KPIs, cards e tabela de alertas

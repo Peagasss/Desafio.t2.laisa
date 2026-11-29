@@ -795,3 +795,63 @@ body {
     align-items: center;
   }
 }
+
+/* Impressão / Exportação em PDF */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background-color: #ffffff;
+    font-size: 12px;
+  }
+
+  .header-actions,
+  .controls-bar,
+  .range-editor,
+  .btn-png,
+  .alerts-controls,
+  .app-footer,
+  .drop-overlay,
+  #info-notice {
+    display: none !important;
+  }
+
+  .app-header {
+    border-bottom: 2px solid var(--color-primary);
+    padding: 0.5rem 0 0.75rem;
+  }
+
+  .main-content {
+    padding: 0.75rem 0 0;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .sensors-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+  }
+
+  .card,
+  .kpi-card,
+  .alert-banner {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .chart-wrapper {
+    height: 230px;
+  }
+
+  .alerts-table th,
+  .alerts-table td {
+    padding: 0.45rem 0.65rem;
+    font-size: 11px;
+  }
+}

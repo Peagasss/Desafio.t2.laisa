@@ -45,9 +45,15 @@ export function destroyAllCharts() {
   chartInstances.clear();
 }
 
-export function exportChartAsPng(sensorId, sensorName) {
+export function getChartBase64Png(sensorId) {
   const chart = chartInstances.get(sensorId);
-  if (!chart) return;
+  if (!chart) return null;
+  return chart.toBase64Image('image/png', 1);
+}
+
+export function exportChartAsPng(sensorId, sensorName) {
+  const dataUrl = getChartBase64Png(sensorId);
+  if (!dataUrl) return;
 
   const safeName = String(sensorName || sensorId)
     .normalize('NFD')
@@ -57,7 +63,7 @@ export function exportChartAsPng(sensorId, sensorName) {
     .replace(/^-+|-+$/g, '');
 
   const link = document.createElement('a');
-  link.href = chart.toBase64Image('image/png', 1);
+  link.href = dataUrl;
   link.download = `grafico-${safeName || 'sensor'}.png`;
   document.body.appendChild(link);
   link.click();

@@ -8,6 +8,7 @@ import { parseSensorsJson } from './data/parser.js';
 import { loadCustomRanges, saveCustomRanges } from './data/storage.js';
 import { evaluateAllSensors } from './logic/alerts.js';
 import { exportAlertsCsv, exportReadingsCsv } from './logic/csvExport.js';
+import { exportFormattedExcel } from './logic/excelExport.js';
 import {
   filterAlerts,
   filterSensorsByAlertStatus,
@@ -83,12 +84,16 @@ function resetAlertFilters() {
 function updateExportButtons() {
   const readingsBtn = document.getElementById('btn-export-readings-csv');
   const alertsBtn = document.getElementById('btn-export-alerts-csv');
+  const excelBtn = document.getElementById('btn-export-excel');
+  const pdfBtn = document.getElementById('btn-export-pdf');
 
   const hasReadings = (appState.lastEvaluated?.summary.totalReadings ?? 0) > 0;
   const hasAlerts = appState.lastFilteredAlerts.length > 0;
 
   readingsBtn.disabled = !hasReadings;
   alertsBtn.disabled = !hasAlerts;
+  excelBtn.disabled = !hasReadings;
+  pdfBtn.disabled = !hasReadings;
 }
 
 function refreshAlertsTable() {
@@ -349,6 +354,40 @@ function setupEvents() {
   exportAlertsBtn.addEventListener('click', () => {
     if (!appState.lastEvaluated) return;
     exportAlertsCsv(appState.lastFilteredAlerts);
+  });
+
+  const exportExcelBtn = document.getElementById('btn-export-excel');
+  const exportPdfBtn = document.getElementById('btn-export-pdf');
+
+  exportExcelBtn.addEventListener('click', async () => {
+    if (!appState.lastEvaluated) return;
+    const originalText = exportExcelBtn.textContent;
+    exportExcelBtn.disabled = true;
+    exportExcelBtn.textContent = 'Gerando Excel…';
+
+    try {
+      const title = document.getElementById('dashboard-title')?.textContent || 'Relatório de Sensores';
+      await exportFormattedExcel({
+        title,
+        summary: appState.lastEvaluated.summary,
+        sensors: appState.lastVisibleSensors,
+        alerts: appState.lastFilteredAlerts,
+      });
+    } catch (error) {
+      showError(
+        error?.message
+          ? `Não foi possível gerar o arquivo Excel: ${error.message}`
+          : 'Não foi possível gerar o arquivo Excel (.xlsx).'
+      );
+    } finally {
+      exportExcelBtn.textContent = originalText;
+      updateExportButtons();
+    }
+  });
+
+  exportPdfBtn.addEventListener('click', () => {
+    if (!appState.lastEvaluated) return;
+    window.print();
   });
 
   // Filtros e agrupamento da tabela de ocorrências de alerta
