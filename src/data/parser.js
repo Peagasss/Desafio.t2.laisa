@@ -86,8 +86,11 @@ function inferDefaultRange(readings) {
     };
   }
 
+  const allNonNegative = values.every((v) => v >= 0);
+  const rawMin = avg - 1.5 * stdDev;
+
   return {
-    min: Number((avg - 1.5 * stdDev).toFixed(1)),
+    min: Number((allNonNegative ? Math.max(0, rawMin) : rawMin).toFixed(1)),
     max: Number((avg + 1.5 * stdDev).toFixed(1)),
   };
 }

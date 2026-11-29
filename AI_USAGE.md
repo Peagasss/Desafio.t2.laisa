@@ -62,4 +62,9 @@ Este documento registra de forma transparente como ferramentas de Inteligência 
   - `README.md`: documentação completa em português do Brasil com links, funcionalidades (mínimo e extras), instruções de execução, substituição do JSON oficial, decisões técnicas e declaração de uso de IA.
   - Validação final do build de produção (`npm run build`) e envio do commit inicial para o repositório remoto.
 - **O que eu revisei/ajustei:**
-  - Revisão final antes da gravação do vídeo explicativo de até 2 minutos e inclusão do link do vídeo no `README.md`.
+  - Solicitei a criação de um arquivo JSON completo para testes de múltiplos cenários e validação local.
+
+### Extra de testes — Dataset completo e refinamento do parser
+- **O que a IA gerou:**
+  - `public/data/sensores-teste-completo.json`: arquivo de testes com 6 sensores agrícolas, 7 dias de leituras (336 leituras válidas), 1 sensor 100% normal, 1 sensor sem faixa explícita e 2 registros inconsistentes propositais para validar o tratamento de erros.
+  - Ajuste em `src/data/parser.js` (`inferDefaultRange`) para não inferir limite mínimo negativo quando todas as medições observadas forem não negativas (ex.: radiação solar).
