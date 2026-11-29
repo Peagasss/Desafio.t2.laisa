@@ -1,0 +1,19 @@
+{
+  "name": "desafio-t2-laisa-sensores",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicação web para monitoramento de séries temporais de sensores agrícolas e detecção de valores fora da faixa.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.7",
+    "chartjs-plugin-annotation": "^3.1.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

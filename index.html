@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monitoramento de Sensores — Séries Temporais e Alertas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container header-content">
+        <div class="header-title-group">
+          <p class="eyebrow">Painel de Monitoramento</p>
+          <h1 id="dashboard-title">Séries Temporais de Sensores</h1>
+          <p id="dashboard-subtitle" class="subtitle">
+            Acompanhamento de leituras e detecção automática de valores fora da faixa definida.
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <label for="json-file-input" class="btn btn-primary" role="button" tabindex="0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>Carregar JSON</span>
+          </label>
+          <input
+            id="json-file-input"
+            type="file"
+            accept=".json,application/json"
+            class="sr-only"
+          />
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Aviso discreto quando o arquivo demonstrativo ou avisos de leitura estão ativos -->
+      <div id="info-notice" class="notice notice-info hidden" role="status"></div>
+
+      <!-- Estado de carregamento -->
+      <section id="state-loading" class="state-card hidden" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2>Carregando dados dos sensores…</h2>
+        <p>Validando a estrutura do arquivo JSON e preparando os gráficos.</p>
+      </section>
+
+      <!-- Estado de erro -->
+      <section id="state-error" class="state-card state-error hidden" role="alert">
+        <h2>Não foi possível carregar os dados</h2>
+        <p id="error-message">Ocorreu um erro inesperado ao ler o arquivo JSON.</p>
+        <div class="state-actions">
+          <button id="btn-retry-default" type="button" class="btn btn-secondary">
+            Recarregar arquivo padrão
+          </button>
+        </div>
+      </section>
+
+      <!-- Estado vazio -->
+      <section id="state-empty" class="state-card hidden" aria-live="polite">
+        <h2>Nenhum dado para exibir</h2>
+        <p id="empty-message">
+          Carregue um arquivo JSON de sensores para visualizar as séries temporais e os alertas.
+        </p>
+      </section>
+
+      <!-- Conteúdo principal do painel -->
+      <div id="dashboard-content" class="dashboard hidden">
+        <!-- Nível 1 de alerta: banner resumido no topo -->
+        <section id="alert-banner" class="alert-banner" aria-live="polite"></section>
+
+        <!-- Barra de filtros e exportação (Extras) -->
+        <section class="card controls-bar" aria-label="Filtros e exportação">
+          <div class="controls-row">
+            <div class="control-group">
+              <label for="filter-start" class="control-label">Início do período</label>
+              <input id="filter-start" type="datetime-local" class="input" />
+            </div>
+
+            <div class="control-group">
+              <label for="filter-end" class="control-label">Fim do período</label>
+              <input id="filter-end" type="datetime-local" class="input" />
+            </div>
+
+            <div class="control-group control-presets">
+              <span class="control-label">Atalhos de período</span>
+              <div class="preset-buttons" role="group" aria-label="Atalhos de período">
+                <button type="button" class="btn btn-chip is-active" data-preset="all">Tudo</button>
+                <button type="button" class="btn btn-chip" data-preset="24h">Últimas 24h</button>
+                <button type="button" class="btn btn-chip" data-preset="12h">Últimas 12h</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-row controls-row-bottom">
+            <label class="toggle-label">
+              <input id="filter-only-alerts" type="checkbox" />
+              <span>Mostrar apenas sensores em alerta</span>
+            </label>
+
+            <div class="export-actions">
+              <button id="btn-export-readings-csv" type="button" class="btn btn-secondary btn-sm">
+                Exportar CSV (leituras)
+              </button>
+              <button id="btn-export-alerts-csv" type="button" class="btn btn-secondary btn-sm">
+                Exportar CSV (alertas)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cards de resumo (KPIs) -->
+        <section id="kpi-grid" class="kpi-grid" aria-label="Resumo geral dos sensores"></section>
+
+        <!-- Nível 2: grade com um gráfico de série temporal por sensor -->
+        <section class="section-block" aria-labelledby="sensors-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="sensors-heading">Séries Temporais por Sensor</h2>
+              <p class="section-description">
+                A área sombreada indica a faixa definida; pontos destacados apontam leituras fora do limite.
+              </p>
+            </div>
+          </div>
+          <div id="sensors-grid" class="sensors-grid"></div>
+        </section>
+
+        <!-- Nível 3 de alerta: lista detalhada de ocorrências -->
+        <section class="section-block" aria-labelledby="alerts-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="alerts-heading">Ocorrências de Alerta</h2>
+              <p class="section-description">
+                Registro cronológico das medições abaixo do mínimo ou acima do máximo configurado.
+              </p>
+            </div>
+          </div>
+          <div id="alerts-container" class="card table-card"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container footer-content">
+        <p>Aplicação web para visualização de séries temporais de sensores e detecção de alertas.</p>
+        <p class="footer-hint">Dica: você também pode arrastar e soltar um arquivo <code>.json</code> em qualquer lugar desta página.</p>
+      </div>
+    </footer>
+
+    <div id="drop-overlay" class="drop-overlay hidden" aria-hidden="true">
+      <div class="drop-overlay-box">
+        <p class="drop-overlay-title">Solte o arquivo JSON aqui</p>
+        <p class="drop-overlay-subtitle">Os gráficos e alertas serão atualizados automaticamente.</p>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

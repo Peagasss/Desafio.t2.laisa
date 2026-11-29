@@ -1,0 +1,87 @@
+{
+  "titulo": "Estação de Monitoramento Agrícola (Dados Demonstrativos)",
+  "origem": "Arquivo demonstrativo temporário — substituir pelo JSON oficial da Comissão Organizadora",
+  "demonstrativo": true,
+  "sensores": [
+    {
+      "id": "temperatura-ar",
+      "nome": "Temperatura do Ar",
+      "unidade": "°C",
+      "faixa": { "min": 18, "max": 32 },
+      "leituras": [
+        { "timestamp": "2026-11-28T06:00:00-03:00", "valor": 21.4 },
+        { "timestamp": "2026-11-28T09:00:00-03:00", "valor": 26.8 },
+        { "timestamp": "2026-11-28T12:00:00-03:00", "valor": 33.6 },
+        { "timestamp": "2026-11-28T15:00:00-03:00", "valor": 34.9 },
+        { "timestamp": "2026-11-28T18:00:00-03:00", "valor": 28.2 },
+        { "timestamp": "2026-11-28T21:00:00-03:00", "valor": 23.5 },
+        { "timestamp": "2026-11-29T00:00:00-03:00", "valor": 19.8 },
+        { "timestamp": "2026-11-29T03:00:00-03:00", "valor": 17.1 },
+        { "timestamp": "2026-11-29T06:00:00-03:00", "valor": 20.6 },
+        { "timestamp": "2026-11-29T09:00:00-03:00", "valor": 25.9 },
+        { "timestamp": "2026-11-29T12:00:00-03:00", "valor": 31.4 },
+        { "timestamp": "2026-11-29T15:00:00-03:00", "valor": 32.8 }
+      ]
+    },
+    {
+      "id": "umidade-solo",
+      "nome": "Umidade do Solo",
+      "unidade": "%",
+      "faixa": { "min": 35, "max": 70 },
+      "leituras": [
+        { "timestamp": "2026-11-28T06:00:00-03:00", "valor": 54.0 },
+        { "timestamp": "2026-11-28T09:00:00-03:00", "valor": 49.5 },
+        { "timestamp": "2026-11-28T12:00:00-03:00", "valor": 41.2 },
+        { "timestamp": "2026-11-28T15:00:00-03:00", "valor": 31.8 },
+        { "timestamp": "2026-11-28T18:00:00-03:00", "valor": 29.4 },
+        { "timestamp": "2026-11-28T21:00:00-03:00", "valor": 62.0 },
+        { "timestamp": "2026-11-29T00:00:00-03:00", "valor": 59.8 },
+        { "timestamp": "2026-11-29T03:00:00-03:00", "valor": 58.1 },
+        { "timestamp": "2026-11-29T06:00:00-03:00", "valor": 55.6 },
+        { "timestamp": "2026-11-29T09:00:00-03:00", "valor": 48.3 },
+        { "timestamp": "2026-11-29T12:00:00-03:00", "valor": 42.7 },
+        { "timestamp": "2026-11-29T15:00:00-03:00", "valor": 38.9 }
+      ]
+    },
+    {
+      "id": "umidade-ar",
+      "nome": "Umidade Relativa do Ar",
+      "unidade": "%",
+      "faixa": { "min": 40, "max": 80 },
+      "leituras": [
+        { "timestamp": "2026-11-28T06:00:00-03:00", "valor": 74.0 },
+        { "timestamp": "2026-11-28T09:00:00-03:00", "valor": 61.5 },
+        { "timestamp": "2026-11-28T12:00:00-03:00", "valor": 42.0 },
+        { "timestamp": "2026-11-28T15:00:00-03:00", "valor": 35.2 },
+        { "timestamp": "2026-11-28T18:00:00-03:00", "valor": 51.8 },
+        { "timestamp": "2026-11-28T21:00:00-03:00", "valor": 68.4 },
+        { "timestamp": "2026-11-29T00:00:00-03:00", "valor": 78.2 },
+        { "timestamp": "2026-11-29T03:00:00-03:00", "valor": 83.5 },
+        { "timestamp": "2026-11-29T06:00:00-03:00", "valor": 76.1 },
+        { "timestamp": "2026-11-29T09:00:00-03:00", "valor": 63.0 },
+        { "timestamp": "2026-11-29T12:00:00-03:00", "valor": 47.5 },
+        { "timestamp": "2026-11-29T15:00:00-03:00", "valor": 43.2 }
+      ]
+    },
+    {
+      "id": "ph-solo",
+      "nome": "pH do Solo",
+      "unidade": "pH",
+      "faixa": { "min": 5.8, "max": 7.0 },
+      "leituras": [
+        { "timestamp": "2026-11-28T06:00:00-03:00", "valor": 6.4 },
+        { "timestamp": "2026-11-28T09:00:00-03:00", "valor": 6.3 },
+        { "timestamp": "2026-11-28T12:00:00-03:00", "valor": 6.5 },
+        { "timestamp": "2026-11-28T15:00:00-03:00", "valor": 6.4 },
+        { "timestamp": "2026-11-28T18:00:00-03:00", "valor": 6.2 },
+        { "timestamp": "2026-11-28T21:00:00-03:00", "valor": 6.3 },
+        { "timestamp": "2026-11-29T00:00:00-03:00", "valor": 6.4 },
+        { "timestamp": "2026-11-29T03:00:00-03:00", "valor": 6.5 },
+        { "timestamp": "2026-11-29T06:00:00-03:00", "valor": 6.4 },
+        { "timestamp": "2026-11-29T09:00:00-03:00", "valor": 6.3 },
+        { "timestamp": "2026-11-29T12:00:00-03:00", "valor": 6.4 },
+        { "timestamp": "2026-11-29T15:00:00-03:00", "valor": 6.5 }
+      ]
+    }
+  ]
+}
