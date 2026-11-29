@@ -21,7 +21,7 @@ A ferramenta consome arquivos JSON com medições de sensores, exibe a série te
 - **Alertas de valores fora da faixa em três níveis:**
   1. **Banner resumido no topo** com total de ocorrências e sensores afetados (ou confirmação de normalidade).
   2. **Destaque visual no gráfico e no card** (pontos abaixo do mínimo em âmbar, pontos acima do máximo em vermelho e tooltip detalhando o desvio).
-  3. **Tabela cronológica de ocorrências** listando data/hora, sensor, valor lido, faixa definida e tipo de desvio.
+  3. **Tabela de ocorrências filtrável e agrupável** listando data/hora, sensor, valor lido, faixa definida e tipo de desvio, com filtros por **Sensor**, **Ocorrência** e **Data**, ordenação cronológica e **agrupamento visual** por Sensor, Ocorrência ou Data.
 - **Resiliência e estados de interface:** tratamento de erros para JSON malformado ou estrutura inesperada, descarte seguro de registros inválidos com aviso, além dos estados de carregamento e vazio.
 
 ### Extras implementados

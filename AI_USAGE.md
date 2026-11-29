@@ -68,3 +68,10 @@ Este documento registra de forma transparente como ferramentas de Inteligência 
 - **O que a IA gerou:**
   - `public/data/sensores-teste-completo.json`: arquivo de testes com 6 sensores agrícolas, 7 dias de leituras (336 leituras válidas), 1 sensor 100% normal, 1 sensor sem faixa explícita e 2 registros inconsistentes propositais para validar o tratamento de erros.
   - Ajuste em `src/data/parser.js` (`inferDefaultRange`) para não inferir limite mínimo negativo quando todas as medições observadas forem não negativas (ex.: radiação solar).
+
+### Refinamento da tabela de ocorrências de alerta
+- **O que eu decidi/solicitei:**
+  - Solicitei filtros (Sensor, Ocorrência e Data/Hora) e agrupamento visual diretamente na tabela de **Ocorrências de Alerta**.
+- **O que a IA gerou:**
+  - `src/logic/filters.js`: funções puras `filterAlerts` e `groupAlerts` (agrupamento por Sensor, Ocorrência ou Data).
+  - `index.html`, `src/styles/main.css`, `src/ui/render.js` e `src/main.js`: barra de controles na tabela de alertas com contador dinâmico, cabeçalhos de grupo estilizados, botão de limpar filtros e sincronização com a exportação de CSV de alertas.

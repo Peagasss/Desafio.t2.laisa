@@ -9,12 +9,18 @@ import { loadCustomRanges, saveCustomRanges } from './data/storage.js';
 import { evaluateAllSensors } from './logic/alerts.js';
 import { exportAlertsCsv, exportReadingsCsv } from './logic/csvExport.js';
 import {
+  filterAlerts,
   filterSensorsByAlertStatus,
   filterSensorsByPeriod,
   getDatasetTimeBounds,
+  groupAlerts,
   toDateTimeLocalValue,
 } from './logic/filters.js';
-import { renderDashboard } from './ui/render.js';
+import {
+  renderAlertSensorOptions,
+  renderAlertsTable,
+  renderDashboard,
+} from './ui/render.js';
 import { showDashboard, showError, showInfoNotice, showLoading } from './ui/states.js';
 
 const DEFAULT_DATA_URL = './data/sensores.json';
@@ -26,8 +32,16 @@ const appState = {
   filterStart: null,
   filterEnd: null,
   onlyAlerts: false,
+  alertFilters: {
+    sensorId: 'all',
+    type: 'all',
+    dateStr: '',
+    sortOrder: 'desc',
+    groupBy: 'none',
+  },
   lastEvaluated: null,
   lastVisibleSensors: [],
+  lastFilteredAlerts: [],
 };
 
 function updatePresetButtons(activePreset) {
@@ -46,15 +60,64 @@ function syncFilterInputs() {
   onlyAlertsCheckbox.checked = appState.onlyAlerts;
 }
 
+function syncAlertFilterInputs() {
+  document.getElementById('alert-filter-sensor').value = appState.alertFilters.sensorId;
+  document.getElementById('alert-filter-type').value = appState.alertFilters.type;
+  document.getElementById('alert-filter-date').value = appState.alertFilters.dateStr;
+  document.getElementById('alert-sort-order').value = appState.alertFilters.sortOrder;
+  document.getElementById('alert-group-by').value = appState.alertFilters.groupBy;
+}
+
+function resetAlertFilters() {
+  appState.alertFilters = {
+    sensorId: 'all',
+    type: 'all',
+    dateStr: '',
+    sortOrder: 'desc',
+    groupBy: 'none',
+  };
+  syncAlertFilterInputs();
+  refreshAlertsTable();
+}
+
 function updateExportButtons() {
   const readingsBtn = document.getElementById('btn-export-readings-csv');
   const alertsBtn = document.getElementById('btn-export-alerts-csv');
 
   const hasReadings = (appState.lastEvaluated?.summary.totalReadings ?? 0) > 0;
-  const hasAlerts = (appState.lastEvaluated?.allAlerts.length ?? 0) > 0;
+  const hasAlerts = appState.lastFilteredAlerts.length > 0;
 
   readingsBtn.disabled = !hasReadings;
   alertsBtn.disabled = !hasAlerts;
+}
+
+function refreshAlertsTable() {
+  if (!appState.lastEvaluated) return;
+
+  const allAlerts = appState.lastEvaluated.allAlerts;
+  renderAlertSensorOptions(allAlerts, appState.alertFilters.sensorId);
+
+  // Sincroniza caso o sensor previamente escolhido não tenha mais alertas
+  appState.alertFilters.sensorId = document.getElementById('alert-filter-sensor').value;
+
+  const filteredAlerts = filterAlerts(allAlerts, appState.alertFilters);
+  const groupedAlerts = groupAlerts(filteredAlerts, appState.alertFilters.groupBy);
+
+  appState.lastFilteredAlerts = filteredAlerts;
+  renderAlertsTable(groupedAlerts, filteredAlerts.length, allAlerts.length);
+
+  const hasActiveTableFilter =
+    appState.alertFilters.sensorId !== 'all' ||
+    appState.alertFilters.type !== 'all' ||
+    appState.alertFilters.dateStr !== '' ||
+    appState.alertFilters.sortOrder !== 'desc' ||
+    appState.alertFilters.groupBy !== 'none';
+
+  document
+    .getElementById('btn-reset-alert-filters')
+    .classList.toggle('hidden', !hasActiveTableFilter);
+
+  updateExportButtons();
 }
 
 function refreshView() {
@@ -96,7 +159,7 @@ function refreshView() {
     },
   });
 
-  updateExportButtons();
+  refreshAlertsTable();
 }
 
 function resetFiltersToAll() {
@@ -138,6 +201,13 @@ function applyDataset(rawData, fileLabel = null) {
   appState.filterStart = appState.bounds.minDate;
   appState.filterEnd = appState.bounds.maxDate;
   appState.onlyAlerts = false;
+  appState.alertFilters = {
+    sensorId: 'all',
+    type: 'all',
+    dateStr: '',
+    sortOrder: 'desc',
+    groupBy: 'none',
+  };
 
   const titleEl = document.getElementById('dashboard-title');
   if (parsed.metadata.title) {
@@ -162,6 +232,7 @@ function applyDataset(rawData, fileLabel = null) {
   showInfoNotice(notices);
 
   syncFilterInputs();
+  syncAlertFilterInputs();
   updatePresetButtons('all');
   refreshView();
   showDashboard();
@@ -277,7 +348,44 @@ function setupEvents() {
 
   exportAlertsBtn.addEventListener('click', () => {
     if (!appState.lastEvaluated) return;
-    exportAlertsCsv(appState.lastEvaluated.allAlerts);
+    exportAlertsCsv(appState.lastFilteredAlerts);
+  });
+
+  // Filtros e agrupamento da tabela de ocorrências de alerta
+  const alertSensorSelect = document.getElementById('alert-filter-sensor');
+  const alertTypeSelect = document.getElementById('alert-filter-type');
+  const alertDateInput = document.getElementById('alert-filter-date');
+  const alertSortSelect = document.getElementById('alert-sort-order');
+  const alertGroupSelect = document.getElementById('alert-group-by');
+  const resetAlertFiltersBtn = document.getElementById('btn-reset-alert-filters');
+
+  alertSensorSelect.addEventListener('change', () => {
+    appState.alertFilters.sensorId = alertSensorSelect.value;
+    refreshAlertsTable();
+  });
+
+  alertTypeSelect.addEventListener('change', () => {
+    appState.alertFilters.type = alertTypeSelect.value;
+    refreshAlertsTable();
+  });
+
+  alertDateInput.addEventListener('change', () => {
+    appState.alertFilters.dateStr = alertDateInput.value;
+    refreshAlertsTable();
+  });
+
+  alertSortSelect.addEventListener('change', () => {
+    appState.alertFilters.sortOrder = alertSortSelect.value;
+    refreshAlertsTable();
+  });
+
+  alertGroupSelect.addEventListener('change', () => {
+    appState.alertFilters.groupBy = alertGroupSelect.value;
+    refreshAlertsTable();
+  });
+
+  resetAlertFiltersBtn.addEventListener('click', () => {
+    resetAlertFilters();
   });
 
   // Suporte a arrastar e soltar arquivo JSON na página

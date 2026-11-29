@@ -603,8 +603,30 @@ body {
 }
 
 /* Tabela de ocorrências (Nível 3) */
+.section-meta {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .table-card {
   overflow: hidden;
+}
+
+.alerts-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  padding: 1rem 1.25rem;
+  background-color: #fafcfb;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.alerts-controls .control-group {
+  flex: 1 1 155px;
 }
 
 .table-scroll {
@@ -641,6 +663,28 @@ body {
 
 .alerts-table tbody tr:hover {
   background-color: #fafcfb;
+}
+
+.alerts-table tbody tr.alerts-group-row {
+  background-color: var(--color-primary-soft);
+}
+
+.alerts-table tbody tr.alerts-group-row:hover {
+  background-color: var(--color-primary-soft);
+}
+
+.alerts-group-row td {
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+.alerts-group-count {
+  margin-left: 0.5rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
 }
 
 .num-cell {

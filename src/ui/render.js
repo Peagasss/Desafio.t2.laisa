@@ -254,32 +254,84 @@ export function renderSensorsGrid(sensors, callbacks = {}) {
   }
 }
 
-export function renderAlertsTable(allAlerts) {
-  const container = document.getElementById('alerts-container');
+export function renderAlertSensorOptions(allAlerts, selectedSensorId) {
+  const select = document.getElementById('alert-filter-sensor');
+  if (!select) return;
 
-  if (allAlerts.length === 0) {
+  const uniqueSensors = new Map();
+  for (const alert of allAlerts) {
+    if (!uniqueSensors.has(alert.sensorId)) {
+      uniqueSensors.set(alert.sensorId, alert.sensorName);
+    }
+  }
+
+  const optionsHtml = [
+    '<option value="all">Todos os sensores</option>',
+    ...Array.from(uniqueSensors.entries()).map(
+      ([id, name]) => `<option value="${escapeHtml(id)}">${escapeHtml(name)}</option>`
+    ),
+  ].join('');
+
+  select.innerHTML = optionsHtml;
+  select.value = uniqueSensors.has(selectedSensorId) ? selectedSensorId : 'all';
+}
+
+function renderAlertRow(alert) {
+  const badgeClass = alert.type === 'above' ? 'badge-danger' : 'badge-warn';
+  const typeLabel = alert.type === 'above' ? 'Acima do máximo' : 'Abaixo do mínimo';
+
+  return `
+    <tr>
+      <td class="num-cell">${escapeHtml(dateTimeFormatter.format(alert.date))}</td>
+      <td>${escapeHtml(alert.sensorName)}</td>
+      <td class="num-cell">${escapeHtml(formatValue(alert.value, alert.unit))}</td>
+      <td class="num-cell">${escapeHtml(formatRange({ min: alert.min, max: alert.max }, alert.unit))}</td>
+      <td><span class="badge ${badgeClass}">${typeLabel}</span></td>
+    </tr>
+  `;
+}
+
+export function renderAlertsTable(alertGroups, totalFiltered, totalAll) {
+  const container = document.getElementById('alerts-container');
+  const countLabel = document.getElementById('alerts-count-label');
+
+  if (countLabel) {
+    if (totalAll === 0) {
+      countLabel.textContent = '0 ocorrências';
+    } else if (totalFiltered === totalAll) {
+      countLabel.textContent = `${totalAll} ${totalAll === 1 ? 'ocorrência' : 'ocorrências'}`;
+    } else {
+      countLabel.textContent = `Exibindo ${totalFiltered} de ${totalAll} ocorrências`;
+    }
+  }
+
+  if (totalFiltered === 0) {
     container.innerHTML = `
       <div class="empty-alerts">
-        Nenhuma ocorrência fora da faixa registrada para os filtros atuais.
+        ${
+          totalAll === 0
+            ? 'Nenhuma ocorrência fora da faixa registrada no período selecionado.'
+            : 'Nenhuma ocorrência corresponde aos filtros aplicados na tabela.'
+        }
       </div>
     `;
     return;
   }
 
-  const rowsHtml = allAlerts
-    .map((alert) => {
-      const badgeClass = alert.type === 'above' ? 'badge-danger' : 'badge-warn';
-      const typeLabel = alert.type === 'above' ? 'Acima do máximo' : 'Abaixo do mínimo';
+  const bodyHtml = alertGroups
+    .map((group) => {
+      const groupHeaderHtml = group.label
+        ? `
+          <tr class="alerts-group-row">
+            <td colspan="5">
+              ${escapeHtml(group.label)}
+              <span class="alerts-group-count">(${group.items.length} ${group.items.length === 1 ? 'ocorrência' : 'ocorrências'})</span>
+            </td>
+          </tr>
+        `
+        : '';
 
-      return `
-        <tr>
-          <td class="num-cell">${escapeHtml(dateTimeFormatter.format(alert.date))}</td>
-          <td>${escapeHtml(alert.sensorName)}</td>
-          <td class="num-cell">${escapeHtml(formatValue(alert.value, alert.unit))}</td>
-          <td class="num-cell">${escapeHtml(formatRange({ min: alert.min, max: alert.max }, alert.unit))}</td>
-          <td><span class="badge ${badgeClass}">${typeLabel}</span></td>
-        </tr>
-      `;
+      return groupHeaderHtml + group.items.map(renderAlertRow).join('');
     })
     .join('');
 
@@ -296,7 +348,7 @@ export function renderAlertsTable(allAlerts) {
           </tr>
         </thead>
         <tbody>
-          ${rowsHtml}
+          ${bodyHtml}
         </tbody>
       </table>
     </div>
@@ -307,5 +359,4 @@ export function renderDashboard(evaluated, visibleSensors, callbacks) {
   renderAlertBanner(evaluated.summary);
   renderKpis(evaluated.summary);
   renderSensorsGrid(visibleSensors, callbacks);
-  renderAlertsTable(evaluated.allAlerts);
 }

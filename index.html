@@ -143,8 +143,57 @@
                 Registro cronológico das medições abaixo do mínimo ou acima do máximo configurado.
               </p>
             </div>
+            <p id="alerts-count-label" class="section-meta"></p>
           </div>
-          <div id="alerts-container" class="card table-card"></div>
+
+          <div class="card table-card">
+            <div class="alerts-controls" aria-label="Filtros e agrupamento da tabela de alertas">
+              <div class="control-group">
+                <label for="alert-filter-sensor" class="control-label">Sensor</label>
+                <select id="alert-filter-sensor" class="input">
+                  <option value="all">Todos os sensores</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="alert-filter-type" class="control-label">Ocorrência</label>
+                <select id="alert-filter-type" class="input">
+                  <option value="all">Todas</option>
+                  <option value="above">Acima do máximo</option>
+                  <option value="below">Abaixo do mínimo</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="alert-filter-date" class="control-label">Data</label>
+                <input id="alert-filter-date" type="date" class="input" />
+              </div>
+
+              <div class="control-group">
+                <label for="alert-sort-order" class="control-label">Data e hora</label>
+                <select id="alert-sort-order" class="input">
+                  <option value="desc">Mais recentes primeiro</option>
+                  <option value="asc">Mais antigas primeiro</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="alert-group-by" class="control-label">Agrupar por</label>
+                <select id="alert-group-by" class="input">
+                  <option value="none">Sem agrupamento</option>
+                  <option value="sensor">Sensor</option>
+                  <option value="type">Ocorrência</option>
+                  <option value="date">Data</option>
+                </select>
+              </div>
+
+              <button id="btn-reset-alert-filters" type="button" class="btn btn-ghost hidden">
+                Limpar filtros
+              </button>
+            </div>
+
+            <div id="alerts-container"></div>
+          </div>
         </section>
       </div>
     </main>

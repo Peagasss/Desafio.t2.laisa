@@ -70,3 +70,71 @@ export function toDateTimeLocalValue(date) {
   const minutes = pad(date.getMinutes());
   return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
+
+function toLocalDateKey(date) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+const dayFormatter = new Intl.DateTimeFormat('pt-BR', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+});
+
+/**
+ * Filtra e ordena a lista de ocorrências de alerta por sensor, tipo e data.
+ */
+export function filterAlerts(alerts, options = {}) {
+  const { sensorId = 'all', type = 'all', dateStr = '', sortOrder = 'desc' } = options;
+
+  const filtered = alerts.filter((alert) => {
+    if (sensorId !== 'all' && alert.sensorId !== sensorId) return false;
+    if (type !== 'all' && alert.type !== type) return false;
+    if (dateStr && toLocalDateKey(alert.date) !== dateStr) return false;
+    return true;
+  });
+
+  return filtered.sort((a, b) => {
+    const diff = a.date.getTime() - b.date.getTime();
+    return sortOrder === 'asc' ? diff : -diff;
+  });
+}
+
+/**
+ * Agrupa ocorrências de alerta por 'sensor', 'type' (ocorrência) ou 'date' (data).
+ * Quando groupBy === 'none', retorna um único grupo sem cabeçalho.
+ */
+export function groupAlerts(alerts, groupBy = 'none') {
+  if (groupBy === 'none') {
+    return [{ key: 'all', label: null, items: alerts }];
+  }
+
+  const groups = new Map();
+
+  for (const alert of alerts) {
+    let key;
+    let label;
+
+    if (groupBy === 'sensor') {
+      key = alert.sensorId;
+      label = alert.sensorName;
+    } else if (groupBy === 'type') {
+      key = alert.type;
+      label = alert.type === 'above' ? 'Acima do máximo' : 'Abaixo do mínimo';
+    } else if (groupBy === 'date') {
+      key = toLocalDateKey(alert.date);
+      label = dayFormatter.format(alert.date);
+    } else {
+      key = 'all';
+      label = null;
+    }
+
+    if (!groups.has(key)) {
+      groups.set(key, { key, label, items: [] });
+    }
+    groups.get(key).items.push(alert);
+  }
+
+  return Array.from(groups.values());
+}
