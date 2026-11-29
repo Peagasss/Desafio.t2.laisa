@@ -3,7 +3,20 @@
 Este documento registra de forma transparente como ferramentas de Inteligência Artificial foram utilizadas durante o desenvolvimento do desafio da Trilha T2 (Processo Seletivo Simplificado — LAISA / Agrifuture Hub / LIAMA — UNIVASF). Ele serve de base para a seção **Declaração de uso de IA** do `README.md`.
 
 ## Ferramentas utilizadas
-- **Google Antigravity** (assistente de programação no ambiente de desenvolvimento, com modelo de linguagem **Gemini**).
+- **Google Antigravity** (assistente de programação no ambiente de desenvolvimento, com modelo de linguagem **Gemini 4 Neon**).
+- **Claude** (modelo **Sonnet 5.5**), utilizado na fase inicial para aprofundar o entendimento da proposta — oferecendo uma visão oposta às ideias apresentadas por mim e ajudando a identificar e preencher lacunas antes da implementação.
+
+---
+
+## Processo de Criação do Prompt (Engenharia de Prompt)
+
+Antes de iniciar qualquer geração de código, estruturei deliberadamente o direcionamento entregue à IA aplicando princípios de **Engenharia de Prompt**, com o objetivo de manter controle total sobre a arquitetura, o escopo e a qualidade final:
+
+1. **Validação crítica e preenchimento de lacunas (Claude — Sonnet 5.5):** apresentei minha interpretação inicial do desafio ao Claude (Sonnet 5.5) buscando contrapontos e uma visão oposta às minhas premissas. Esse confronto ajudou a mapear riscos (como o prazo curto, a ausência inicial do JSON oficial e a necessidade de alterar código ao vivo na entrevista) e a fechar lacunas de requisitos.
+2. **Definição clara de contexto, perfil e critérios de avaliação:** o prompt inicial especificou o edital da Trilha T2 (LAISA / Agrifuture Hub / LIAMA — UNIVASF), o peso de cada critério, meu perfil (designer gráfico e front-end aprendendo análise de dados) e a exigência de código simples e compreensível para defesa oral.
+3. **Restrições explícitas (guardrails):** incluí regras para impedir que a IA criasse arquivos prematuramente ou inventasse o esquema oficial do JSON sem alinhamento prévio.
+4. **Fluxo controlado por etapas (portões de decisão):** dividi o trabalho em 5 etapas sequenciais (*Entendimento*, *Stack*, *Visualização e UX*, *Extras* e *Plano de implementação*), exigindo opções com prós e contras objetivos e aguardando minha decisão antes de avançar.
+5. **Padrões de qualidade e governança:** estabeleci desde o início critérios de ortografia em português do Brasil, tratamento de erros/estados de interface e atualização contínua deste documento (`AI_USAGE.md`).
 
 ---
 

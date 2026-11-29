@@ -118,12 +118,15 @@ Desafio.t2.laisa/
 
 Em conformidade com as regras do processo seletivo, declaro que utilizei ferramentas de Inteligência Artificial como apoio ao desenvolvimento deste desafio:
 
-- **Ferramenta utilizada:** **Google Antigravity** (com modelo de linguagem **Gemini**).
+- **Ferramentas utilizadas:**
+  - **Google Antigravity** (com modelo de linguagem **Gemini 4 Neon**).
+  - **Claude** (com modelo **Sonnet 5.5**), usado no refinamento inicial da proposta ao apresentar uma visão oposta às ideias iniciais, ajudando a identificar e preencher lacunas.
 - **Onde foi utilizada:**
-  - Apoio na comparação técnica de stack, biblioteca de gráficos e estrutura de pastas.
-  - Geração inicial da arquitetura modular em JavaScript (adaptador `parser.js`, regras de alerta, filtros, exportação CSV/PNG e integração com Chart.js).
+  - Estruturação do processo de **Engenharia de Prompt** e confronto crítico de requisitos antes da codificação (Claude Sonnet 5.5).
+  - Apoio na comparação técnica de stack, biblioteca de gráficos e estrutura de pastas (Google Antigravity — Gemini 4 Neon).
+  - Geração inicial da arquitetura modular em JavaScript (adaptador `parser.js`, regras de alerta, filtros, agrupamento, exportação CSV/PNG e integração com Chart.js).
   - Estruturação inicial do HTML, CSS responsivo (`tokens.css` e `main.css`), workflow do GitHub Pages e redação da documentação.
 - **Minha participação:**
-  - Definição dos requisitos, restrições, direção de design (tema claro minimalista sem logos), aprovação de cada decisão arquitetural por etapa e revisão do funcionamento para apresentação na entrevista técnica.
+  - Elaboração do prompt estruturado em etapas, definição dos requisitos e restrições, direção de design (tema claro minimalista sem logos), escolha de todas as decisões arquiteturais do planejamento, testes locais/funcionais e revisão do código para apresentação na entrevista técnica.
 
-O registro detalhado, etapa por etapa, encontra-se no arquivo [AI_USAGE.md](./AI_USAGE.md).
+O registro detalhado do processo de Engenharia de Prompt, das escolhas de planejamento e da prototipagem encontra-se no arquivo [AI_USAGE.md](./AI_USAGE.md).
